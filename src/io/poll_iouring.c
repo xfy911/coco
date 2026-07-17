@@ -382,7 +382,7 @@ int coco_poll_cancel_iouring(coco_sched_t *sched, iouring_req_t *req) {
     }
 
     /* 准备取消操作 */
-    io_uring_prep_cancel64(sqe, (uint64_t)req, 0);
+    io_uring_prep_cancel(sqe, (void *)req, 0);
     io_uring_sqe_set_data(sqe, NULL);
 
     return COCO_OK;
